@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Welcome to Abhi's Website ✨</title>
+  <!-- Load Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <!-- Load Tailwind CSS for layout and utility classes -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* Base Typography & Reset */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-color: #0f0c29;
+      color: #ffffff;
+    }
+
+    /* Animated Vibrant Gradient Background */
+    .animated-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background: linear-gradient(
+        135deg,
+        #1e1b4b 0%,
+        #4c1d95 25%,
+        #be185d 50%,
+        #0284c7 75%,
+        #06b6d4 100%
+      );
+      background-size: 400% 400%;
+      animation: gradientShift 14s ease infinite;
+    }
+
+    @keyframes gradientShift {
+      0% {
+        background-position: 0% 50%;
+      }
+      50% {
+        background-position: 100% 50%;
+      }
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+
+    /* Floating Glowing Orbs / Blobs for Depth */
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(85px);
+      opacity: 0.55;
+      z-index: -1;
+      pointer-events: none;
+      animation: floatOrb 18s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 340px;
+      height: 340px;
+      background: #a855f7;
+      top: -80px;
+      left: -80px;
+      animation-duration: 16s;
+    }
+
+    .orb-2 {
+      width: 380px;
+      height: 380px;
+      background: #ec4899;
+      bottom: -100px;
+      right: -80px;
+      animation-duration: 20s;
+      animation-delay: -5s;
+    }
+
+    .orb-3 {
+      width: 280px;
+      height: 280px;
+      background: #06b6d4;
+      top: 40%;
+      left: 60%;
+      animation-duration: 22s;
+      animation-delay: -2s;
+    }
+
+    @keyframes floatOrb {
+      0% {
+        transform: translate(0, 0) scale(1);
+      }
+      50% {
+        transform: translate(40px, -50px) scale(1.12);
+      }
+      100% {
+        transform: translate(-30px, 40px) scale(0.95);
+      }
+    }
+
+    /* Frosted Glassmorphism Card */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow:
+        0 25px 50px -12px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.35);
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.4s ease;
+    }
+
+    /* Subtle Entry Animation */
+    .fade-in-up {
+      animation: fadeInUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(24px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Input Focus Glow Effect */
+    .name-input {
+      background: rgba(15, 23, 42, 0.35);
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+      transition: all 0.3s ease;
+    }
+
+    .name-input::placeholder {
+      color: rgba(255, 255, 255, 0.55);
+    }
+
+    .name-input:focus {
+      outline: none;
+      background: rgba(15, 23, 42, 0.52);
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.28),
+        0 0 22px rgba(168, 85, 247, 0.35);
+    }
+
+    .name-input.input-error {
+      border-color: #fb7185;
+      box-shadow: 0 0 0 4px rgba(251, 113, 133, 0.28);
+    }
+
+    /* Shake Animation for Validation Error */
+    .shake {
+      animation: shake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+
+    @keyframes shake {
+      10%,
+      90% {
+        transform: translate3d(-2px, 0, 0);
+      }
+      20%,
+      80% {
+        transform: translate3d(4px, 0, 0);
+      }
+      30%,
+      50%,
+      70% {
+        transform: translate3d(-6px, 0, 0);
+      }
+      40%,
+      60% {
+        transform: translate3d(6px, 0, 0);
+      }
+    }
+
+    /* Glowing Gradient ENTER Button */
+    .glow-btn {
+      background: linear-gradient(90deg, #8b5cf6, #ec4899, #06b6d4);
+      background-size: 200% auto;
+      box-shadow:
+        0 10px 25px -5px rgba(236, 72, 153, 0.5),
+        0 0 20px rgba(6, 182, 212, 0.35);
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .glow-btn:hover {
+      background-position: right center;
+      transform: translateY(-2px) scale(1.015);
+      box-shadow:
+        0 16px 32px -6px rgba(236, 72, 153, 0.65),
+        0 0 30px rgba(56, 189, 248, 0.55);
+    }
+
+    .glow-btn:active {
+      transform: translateY(1px) scale(0.985);
+    }
+
+    /* Transition Progress Bar */
+    .progress-track {
+      background: rgba(255, 255, 255, 0.18);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #38bdf8, #a855f7, #ec4899);
+      border-radius: 9999px;
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.8);
+      transition: width 1.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Subtle Confetti Particles */
+    .confetti-container {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      border-radius: inherit;
+    }
+
+    .confetti-piece {
+      position: absolute;
+      top: -12px;
+      width: 8px;
+      height: 14px;
+      border-radius: 2px;
+      opacity: 0.9;
+      animation: confettiFall linear forwards;
+    }
+
+    @keyframes confettiFall {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(380px) rotate(540deg);
+        opacity: 0;
+      }
+    }
+
+    /* Utility for Smooth View Swap */
+    .hidden-view {
+      display: none;
+      opacity: 0;
+      transform: scale(0.96);
+    }
+  </style>
+</head>
+<body class="flex flex-col justify-between items-center min-h-screen px-4 py-8 sm:py-12">
+  <!-- Animated Background Layers -->
+  <div class="animated-bg" aria-hidden="true"></div>
+  <div class="orb orb-1" aria-hidden="true"></div>
+  <div class="orb orb-2" aria-hidden="true"></div>
+  <div class="orb orb-3" aria-hidden="true"></div>
+
+  <!-- Top Spacer for Vertical Centering -->
+  <div class="h-4 sm:h-8"></div>
+
+  <!-- Main Centered Glassmorphic Welcome Card -->
+  <main class="w-full max-w-md z-10 fade-in-up">
+    <div
+      id="welcomeCard"
+      class="glass-card relative rounded-3xl p-7 sm:p-10 text-center overflow-hidden"
+    >
+      <!-- Confetti Layer (triggered on valid entry) -->
+      <div id="confettiLayer" class="confetti-container" aria-hidden="true"></div>
+
+      <!-- STATE 1: Name Entry View -->
+      <div id="entryView" class="relative z-10">
+        <!-- Subtle Top Badge Icon -->
+        <div
+          class="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-purple-400/30 via-pink-400/30 to-cyan-400/30 border border-white/30 shadow-lg"
+        >
+          <span class="text-2xl" role="img" aria-label="Sparkles">✨</span>
+        </div>
+
+        <h1
+          class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white drop-shadow-sm mb-2.5 leading-snug"
+        >
+          Welcome to Abhi's Website
+          <span class="inline-block animate-pulse">✨</span>
+        </h1>
+
+        <p class="text-sm sm:text-base text-white/80 font-medium mb-7">
+          Enter your name to begin your journey.
+        </p>
+
+        <!-- Name Entry Form -->
+        <div class="space-y-4">
+          <div class="text-left">
+            <label for="userNameInput" class="sr-only">Enter Your Name</label>
+            <input
+              id="userNameInput"
+              type="text"
+              autocomplete="name"
+              maxlength="40"
+              placeholder="Enter Your Name"
+              class="name-input w-full rounded-2xl px-5 py-3.5 text-base font-medium"
+            />
+            <!-- Inline Validation Error Message -->
+            <p
+              id="errorMsg"
+              class="mt-2 ml-1 text-xs sm:text-sm font-medium text-rose-200 hidden"
+              role="alert"
+            >
+              Please enter your name to continue.
+            </p>
+          </div>
+
+          <button
+            id="enterBtn"
+            type="button"
+            class="glow-btn w-full rounded-2xl py-3.5 px-6 text-base font-bold tracking-wider text-white uppercase cursor-pointer select-none flex items-center justify-center gap-2"
+          >
+            <span>ENTER</span>
+            <svg
+              class="w-5 h-5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- STATE 2: Personalized Greeting & Redirect View -->
+      <div id="redirectView" class="hidden-view relative z-10 py-3">
+        <div
+          class="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-emerald-400/30 to-cyan-400/30 border border-white/30 shadow-lg"
+        >
+          <span class="text-3xl" role="img" aria-label="Celebration">🎉</span>
+        </div>
+
+        <h2
+          id="greetingHeading"
+          class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white mb-2"
+        >
+          Welcome! 🎉
+        </h2>
+
+        <p class="text-sm sm:text-base text-white/80 font-medium mb-6">
+          Taking you to the website...
+        </p>
+
+        <!-- Glowing Progress Bar -->
+        <div class="progress-track w-full h-2.5 rounded-full mb-6">
+          <div id="progressBar" class="progress-fill"></div>
+        </div>
+
+        <!-- Direct Fallback Link -->
+        <a
+          id="fallbackLink"
+          href="https://ai.studio/apps/d99d7189-cb02-4a94-ba72-7ad757a1f503"
+          class="inline-block text-xs sm:text-sm font-medium text-cyan-200 hover:text-white underline underline-offset-4 transition-colors"
+        >
+          Click here if not redirected automatically
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Elegant Footer / Creator Information -->
+  <footer class="w-full max-w-md z-10 mt-10 text-center">
+    <div
+      class="inline-block rounded-2xl bg-black/20 backdrop-blur-md border border-white/15 px-5 py-3.5 shadow-lg"
+    >
+      <p class="text-xs sm:text-sm text-white/90 font-semibold tracking-wide">
+        Created By: <span class="text-cyan-200">Abhigyan Sana</span>
+      </p>
+      <p class="text-xs text-white/75 mt-1">
+        Contact Email:
+        <a
+          href="mailto:sanaabhigyan2008@gmail.com"
+          class="text-pink-200 hover:text-white underline underline-offset-2 transition-colors font-medium"
+        >
+          sanaabhigyan2008@gmail.com
+        </a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- Portal Logic (Validation, Greeting Transition, Confetti & Redirect) -->
+  <script>
+    (function () {
+      const DESTINATION_BASE =
+        'https://ai.studio/apps/d99d7189-cb02-4a94-ba72-7ad757a1f503';
+      const REDIRECT_DELAY_MS = 1800;
+
+      const entryView = document.getElementById('entryView');
+      const redirectView = document.getElementById('redirectView');
+      const userNameInput = document.getElementById('userNameInput');
+      const enterBtn = document.getElementById('enterBtn');
+      const errorMsg = document.getElementById('errorMsg');
+      const greetingHeading = document.getElementById('greetingHeading');
+      const progressBar = document.getElementById('progressBar');
+      const fallbackLink = document.getElementById('fallbackLink');
+      const confettiLayer = document.getElementById('confettiLayer');
+      const welcomeCard = document.getElementById('welcomeCard');
+
+      /**
+       * Spawns lightweight pure-CSS confetti inside the card for a celebratory touch.
+       */
+      function launchConfetti() {
+        const colors = ['#a855f7', '#ec4899', '#38bdf8', '#22d3ee', '#fde047', '#ffffff'];
+        confettiLayer.innerHTML = '';
+
+        for (let i = 0; i < 28; i++) {
+          const piece = document.createElement('span');
+          piece.className = 'confetti-piece';
+          piece.style.left = Math.random() * 100 + '%';
+          piece.style.backgroundColor =
+            colors[Math.floor(Math.random() * colors.length)];
+          piece.style.animationDuration = 1.2 + Math.random() * 1.1 + 's';
+          piece.style.animationDelay = Math.random() * 0.25 + 's';
+          piece.style.transform = `rotate(${Math.random() * 360}deg)`;
+          confettiLayer.appendChild(piece);
+        }
+      }
+
+      /**
+       * Clears any visible inline validation errors.
+       */
+      function clearError() {
+        errorMsg.classList.add('hidden');
+        userNameInput.classList.remove('input-error', 'shake');
+      }
+
+      /**
+       * Displays inline error with a subtle shake animation.
+       */
+      function showError() {
+        errorMsg.classList.remove('hidden');
+        userNameInput.classList.remove('shake');
+        // Force reflow so the shake animation replays cleanly
+        void userNameInput.offsetWidth;
+        userNameInput.classList.add('input-error', 'shake');
+        welcomeCard.classList.remove('shake');
+        void welcomeCard.offsetWidth;
+        welcomeCard.classList.add('shake');
+        userNameInput.focus();
+      }
+
+      /**
+       * Validates input, transitions to the personalized greeting, and redirects.
+       */
+      function handleEnter() {
+        const trimmedName = userNameInput.value.trim();
+
+        if (!trimmedName) {
+          showError();
+          return;
+        }
+
+        clearError();
+
+        // Build destination URL with encoded name query parameter
+        const targetUrl =
+          DESTINATION_BASE + '?name=' + encodeURIComponent(trimmedName);
+
+        // Update personalized text & fallback link safely using textContent
+        greetingHeading.textContent = `Welcome, ${trimmedName}! 🎉`;
+        fallbackLink.href = targetUrl;
+
+        // Smoothly transition card views
+        entryView.classList.add('hidden-view');
+        redirectView.classList.remove('hidden-view');
+        redirectView.classList.add('fade-in-up');
+
+        // Start celebratory confetti & glowing progress bar
+        launchConfetti();
+        requestAnimationFrame(() => {
+          setTimeout(() => {
+            progressBar.style.width = '100%';
+          }, 50);
+        });
+
+        // Automatically redirect after 1.8 seconds
+        setTimeout(() => {
+          window.location.href = targetUrl;
+        }, REDIRECT_DELAY_MS);
+      }
+
+      // Button click listener
+      enterBtn.addEventListener('click', handleEnter);
+
+      // Enter key listener inside the input box
+      userNameInput.addEventListener('keydown', function (event) {
+        if (event.key === 'Enter') {
+          event.preventDefault();
+          handleEnter();
+        }
+      });
+
+      // Remove error styling as soon as the user starts typing
+      userNameInput.addEventListener('input', function () {
+        if (userNameInput.value.trim().length > 0) {
+          clearError();
+        }
+      });
+
+      // Focus input neatly on desktop load
+      window.addEventListener('load', function () {
+        if (window.innerWidth >= 640) {
+          userNameInput.focus();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
