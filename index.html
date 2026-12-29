@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ABHI NEET JEE MCQ PLATFORM — Student Entry</title>
+  <style>
+    /* =========================================================================
+       DESIGN TOKENS & RESET
+       ========================================================================= */
+    :root {
+      --bg-dark: #070913;
+      --neon-cyan: #00f5d4;
+      --neon-blue: #3b82f6;
+      --neon-purple: #a855f7;
+      --neon-pink: #ec4899;
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --glass-bg: rgba(13, 18, 38, 0.72);
+      --glass-border: rgba(255, 255, 255, 0.14);
+      --radius-card: 28px;
+      --radius-input: 16px;
+      --radius-btn: 16px;
+      --transition-fast: 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      --transition-smooth: 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      width: 100%;
+      overflow-x: hidden;
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text-main);
+      background-color: var(--bg-dark);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* =========================================================================
+       ANIMATED GRADIENT BACKGROUND & AMBIENT ORBS
+       ========================================================================= */
+    .bg-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(59, 130, 246, 0.32), transparent 45%),
+        radial-gradient(circle at 85% 18%, rgba(236, 72, 153, 0.28), transparent 45%),
+        radial-gradient(circle at 50% 85%, rgba(168, 85, 247, 0.32), transparent 50%),
+        linear-gradient(135deg, #050711 0%, #0b1026 48%, #140b29 100%);
+      background-size: 160% 160%;
+      animation: bgShift 16s ease-in-out infinite alternate;
+    }
+
+    @keyframes bgShift {
+      0% { background-position: 0% 20%; }
+      50% { background-position: 100% 60%; }
+      100% { background-position: 20% 100%; }
+    }
+
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(70px);
+      opacity: 0.55;
+      pointer-events: none;
+      z-index: 1;
+      will-change: transform;
+    }
+
+    .orb-1 {
+      width: min(52vw, 340px);
+      height: min(52vw, 340px);
+      top: -6%;
+      left: -8%;
+      background: radial-gradient(circle, var(--neon-cyan), transparent 70%);
+      animation: floatOrb1 14s ease-in-out infinite alternate;
+    }
+
+    .orb-2 {
+      width: min(58vw, 380px);
+      height: min(58vw, 380px);
+      bottom: -10%;
+      right: -10%;
+      background: radial-gradient(circle, var(--neon-pink), transparent 70%);
+      animation: floatOrb2 18s ease-in-out infinite alternate;
+    }
+
+    .orb-3 {
+      width: min(46vw, 300px);
+      height: min(46vw, 300px);
+      top: 48%;
+      left: 55%;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle, var(--neon-purple), transparent 70%);
+      animation: floatOrb3 16s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatOrb1 {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(45px, 35px) scale(1.12); }
+    }
+
+    @keyframes floatOrb2 {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-50px, -40px) scale(1.15); }
+    }
+
+    @keyframes floatOrb3 {
+      0% { transform: translate(-50%, -50%) scale(0.95); }
+      100% { transform: translate(-35%, -62%) scale(1.1); }
+    }
+
+    /* Lightweight particle canvas */
+    #particleCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* =========================================================================
+       LAYOUT & GLASSMORPHISM CARD WITH ANIMATED GRADIENT BORDER
+       ========================================================================= */
+    .viewport {
+      position: relative;
+      z-index: 3;
+      min-height: 100dvh;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(16px, 4vw, 36px);
+    }
+
+    .card-shell {
+      position: relative;
+      width: 100%;
+      max-width: 500px;
+      border-radius: var(--radius-card);
+      padding: 2px; /* Gradient border thickness */
+      background: linear-gradient(
+        130deg,
+        var(--neon-cyan),
+        var(--neon-blue),
+        var(--neon-purple),
+        var(--neon-pink),
+        var(--neon-cyan)
+      );
+      background-size: 300% 300%;
+      animation: borderFlow 8s linear infinite;
+      box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.55),
+        0 0 36px rgba(59, 130, 246, 0.22),
+        0 0 64px rgba(168, 85, 247, 0.16);
+      opacity: 0;
+      transform: translateY(20px) scale(0.98);
+      transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .card-shell.ready {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    @keyframes borderFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px) saturate(150%);
+      -webkit-backdrop-filter: blur(22px) saturate(150%);
+      border-radius: calc(var(--radius-card) - 2px);
+      padding: clamp(24px, 6vw, 40px) clamp(20px, 5vw, 36px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 22px;
+    }
+
+    /* =========================================================================
+       BRANDING & ANIMATED ICON
+       ========================================================================= */
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--neon-cyan);
+    }
+
+    .welcome-icon {
+      width: 24px;
+      height: 24px;
+      display: grid;
+      place-items: center;
+      animation: iconPulse 2.6s ease-in-out infinite;
+    }
+
+    @keyframes iconPulse {
+      0%, 100% { transform: scale(1) rotate(0deg); filter: drop-shadow(0 0 6px rgba(0, 245, 212, 0.7)); }
+      50% { transform: scale(1.16) rotate(8deg); filter: drop-shadow(0 0 12px rgba(236, 72, 153, 0.85)); }
+    }
+
+    .brand-title {
+      font-size: clamp(1.45rem, 5.4vw, 2.05rem);
+      font-weight: 900;
+      line-height: 1.15;
+      letter-spacing: 0.03em;
+      background: linear-gradient(90deg, #ffffff 0%, var(--neon-cyan) 38%, var(--neon-purple) 72%, var(--neon-pink) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 28px rgba(0, 245, 212, 0.15);
+    }
+
+    .brand-subtitle {
+      font-size: clamp(0.92rem, 3.2vw, 1.04rem);
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-top: -12px;
+    }
+
+    .divider {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+    }
+
+    /* =========================================================================
+       STUDENT ENTRY SECTION
+       ========================================================================= */
+    .welcome-section {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .welcome-heading {
+      font-size: clamp(1.08rem, 4vw, 1.32rem);
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: #ffffff;
+    }
+
+    .welcome-subtitle {
+      font-size: clamp(0.88rem, 3vw, 0.98rem);
+      color: var(--text-muted);
+    }
+
+    .entry-form {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 6px;
+    }
+
+    .input-wrap {
+      position: relative;
+      width: 100%;
+      border-radius: var(--radius-input);
+      background: rgba(6, 10, 24, 0.78);
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      transition: border-color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .input-wrap:focus-within {
+      border-color: var(--neon-cyan);
+      box-shadow:
+        0 0 0 4px rgba(0, 245, 212, 0.16),
+        0 0 24px rgba(59, 130, 246, 0.35);
+      transform: translateY(-1px);
+    }
+
+    .student-input {
+      width: 100%;
+      padding: 16px 18px;
+      font-size: 1rem;
+      font-weight: 500;
+      color: #ffffff;
+      background: transparent;
+      border: none;
+      outline: none;
+      border-radius: var(--radius-input);
+    }
+
+    .student-input::placeholder {
+      color: rgba(203, 213, 225, 0.55);
+    }
+
+    .live-message {
+      min-height: 2.6em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(0.9rem, 3.3vw, 1rem);
+      font-weight: 600;
+      color: var(--neon-cyan);
+      padding: 4px 8px;
+      transition: color var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .live-message.personalized {
+      color: #ffffff;
+      text-shadow: 0 0 14px rgba(168, 85, 247, 0.55);
+    }
+
+    /* =========================================================================
+       GLOWING ENTER BUTTON
+       ========================================================================= */
+    .enter-btn {
+      position: relative;
+      width: 100%;
+      padding: 16px 24px;
+      border: none;
+      border-radius: var(--radius-btn);
+      font-size: 1.02rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #ffffff;
+      background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple), var(--neon-pink));
+      background-size: 200% 200%;
+      cursor: pointer;
+      overflow: hidden;
+      transition:
+        transform var(--transition-fast),
+        box-shadow var(--transition-smooth),
+        opacity var(--transition-fast),
+        filter var(--transition-fast);
+      box-shadow:
+        0 10px 28px rgba(168, 85, 247, 0.35),
+        0 0 22px rgba(59, 130, 246, 0.35);
+      animation: btnGradient 5s ease infinite;
+    }
+
+    @keyframes btnGradient {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .enter-btn::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 65%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+      transform: skewX(-22deg);
+      transition: left 0.65s ease;
+    }
+
+    .enter-btn:not(:disabled):hover {
+      transform: translateY(-2px) scale(1.015);
+      box-shadow:
+        0 14px 36px rgba(236, 72, 153, 0.45),
+        0 0 34px rgba(0, 245, 212, 0.38);
+    }
+
+    .enter-btn:not(:disabled):hover::before {
+      left: 140%;
+    }
+
+    .enter-btn:not(:disabled):active {
+      transform: translateY(1px) scale(0.985);
+    }
+
+    .enter-btn:disabled {
+      cursor: not-allowed;
+      opacity: 0.38;
+      filter: grayscale(40%);
+      box-shadow: none;
+      animation: none;
+    }
+
+    /* =========================================================================
+       CREATOR CREDIT FOOTER
+       ========================================================================= */
+    .creator-credit {
+      width: 100%;
+      margin-top: 4px;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .creator-name {
+      font-size: 0.9rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, var(--neon-cyan), var(--neon-pink));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .creator-email {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      word-break: break-all;
+      transition: color var(--transition-fast);
+    }
+
+    .creator-email:hover {
+      color: var(--neon-cyan);
+    }
+
+    /* =========================================================================
+       SMOOTH TRANSITION OVERLAY ON ENTER
+       ========================================================================= */
+    .transition-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: radial-gradient(circle at center, rgba(20, 16, 48, 0.96), #050711);
+      backdrop-filter: blur(18px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      padding: 24px;
+      text-align: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.45s ease;
+    }
+
+    .transition-overlay.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .loader-ring {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      border: 4px solid rgba(255, 255, 255, 0.12);
+      border-top-color: var(--neon-cyan);
+      border-right-color: var(--neon-pink);
+      animation: spin 0.9s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .transition-text {
+      font-size: clamp(1.05rem, 4vw, 1.35rem);
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .transition-sub {
+      font-size: 0.88rem;
+      color: var(--neon-cyan);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bg-layer, .orb, .card-shell, .welcome-icon, .enter-btn, .loader-ring {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Animated background & ambient neon orbs -->
+  <div class="bg-layer" aria-hidden="true"></div>
+  <div class="orb orb-1" aria-hidden="true"></div>
+  <div class="orb orb-2" aria-hidden="true"></div>
+  <div class="orb orb-3" aria-hidden="true"></div>
+  <canvas id="particleCanvas" aria-hidden="true"></canvas>
+
+  <!-- Main centered entry viewport -->
+  <main class="viewport">
+    <section class="card-shell" id="cardShell" aria-label="Student Entry Card">
+      <div class="card">
+        <!-- Brand Badge & Animated Icon -->
+        <div class="brand-badge">
+          <span class="welcome-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2L14.8 8.6L22 9.3L16.5 14L18.2 21L12 17.3L5.8 21L7.5 14L2 9.3L9.2 8.6L12 2Z"
+                    fill="url(#starGrad)" />
+              <defs>
+                <linearGradient id="starGrad" x1="2" y1="2" x2="22" y2="21" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#00f5d4" />
+                  <stop offset="0.55" stop-color="#a855f7" />
+                  <stop offset="1" stop-color="#ec4899" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </span>
+          <span>NEET &amp; JEE PORTAL</span>
+        </div>
+
+        <!-- Platform Branding -->
+        <header>
+          <h1 class="brand-title">ABHI NEET JEE MCQ PLATFORM</h1>
+        </header>
+        <p class="brand-subtitle">Your Gateway to Smart NEET &amp; JEE Preparation</p>
+
+        <div class="divider"></div>
+
+        <!-- Student Welcome & Entry Form -->
+        <div class="welcome-section">
+          <h2 class="welcome-heading">WELCOME, FUTURE ACHIEVER!</h2>
+          <p class="welcome-subtitle">Enter your name to begin your learning journey.</p>
+
+          <form class="entry-form" id="entryForm" novalidate>
+            <div class="input-wrap">
+              <input
+                type="text"
+                id="studentName"
+                class="student-input"
+                placeholder="Enter Your Full Name"
+                autocomplete="name"
+                maxlength="80"
+                required
+                aria-label="Enter Your Full Name"
+              />
+            </div>
+
+            <p class="live-message" id="liveMessage" aria-live="polite">
+              Your preparation journey starts here!
+            </p>
+
+            <button type="submit" id="enterBtn" class="enter-btn" disabled>
+              ENTER
+            </button>
+          </form>
+        </div>
+
+        <!-- Creator Credit Footer -->
+        <footer class="creator-credit">
+          <span class="creator-name">Created By Abhigyan Sana</span>
+          <a class="creator-email" href="mailto:sanaabhigyan2008@gmail.com">
+            sanaabhigyan2008@gmail.com
+          </a>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- Smooth transition overlay during navigation -->
+  <div class="transition-overlay" id="transitionOverlay" role="status" aria-live="assertive">
+    <div class="loader-ring" aria-hidden="true"></div>
+    <div class="transition-text" id="transitionText">Launching Platform...</div>
+    <div class="transition-sub">Redirecting to ABHI NEET JEE MCQ PLATFORM</div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const DESTINATION_URL = "https://abhi-neet-jee-mcq-platform.ai.studio/";
+      const DEFAULT_MESSAGE = "Your preparation journey starts here!";
+
+      const cardShell = document.getElementById("cardShell");
+      const entryForm = document.getElementById("entryForm");
+      const studentInput = document.getElementById("studentName");
+      const enterBtn = document.getElementById("enterBtn");
+      const liveMessage = document.getElementById("liveMessage");
+      const transitionOverlay = document.getElementById("transitionOverlay");
+      const transitionText = document.getElementById("transitionText");
+
+      let isNavigating = false;
+
+      // Trigger smooth entrance animation
+      window.addEventListener("DOMContentLoaded", function () {
+        requestAnimationFrame(function () {
+          cardShell.classList.add("ready");
+        });
+        syncEntryState();
+      });
+
+      /**
+       * Returns trimmed student name or empty string if whitespace-only.
+       */
+      function getCleanName() {
+        return studentInput.value.trim();
+      }
+
+      /**
+       * Dynamically enables/disables ENTER button and updates live welcome preview.
+       */
+      function syncEntryState() {
+        const cleanName = getCleanName();
+        const isValid = cleanName.length > 0;
+
+        enterBtn.disabled = !isValid;
+
+        if (isValid) {
+          liveMessage.textContent = "Welcome, " + cleanName + "! Ready to challenge yourself?";
+          liveMessage.classList.add("personalized");
+        } else {
+          liveMessage.textContent = DEFAULT_MESSAGE;
+          liveMessage.classList.remove("personalized");
+        }
+      }
+
+      studentInput.addEventListener("input", syncEntryState);
+
+      // Guard Enter key explicitly so empty/whitespace-only never submits
+      studentInput.addEventListener("keydown", function (event) {
+        if (event.key === "Enter") {
+          const cleanName = getCleanName();
+          if (!cleanName) {
+            event.preventDefault();
+            syncEntryState();
+          }
+        }
+      });
+
+      // Handle form submission (click on ENTER or valid Enter key)
+      entryForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        if (isNavigating) return;
+
+        const cleanName = getCleanName();
+        if (!cleanName) {
+          syncEntryState();
+          return;
+        }
+
+        isNavigating = true;
+        enterBtn.disabled = true;
+
+        // Optional lightweight localStorage greeting memory (safe try/catch)
+        try {
+          localStorage.setItem("abhi_student_name", cleanName);
+        } catch (err) {
+          // Ignore storage restrictions in private/local modes
+        }
+
+        transitionText.textContent = "Welcome, " + cleanName + "!";
+        transitionOverlay.classList.add("active");
+
+        setTimeout(function () {
+          window.location.href = DESTINATION_URL;
+        }, 650);
+      });
+
+      // =====================================================================
+      // LIGHTWEIGHT PARTICLE CANVAS (MOBILE-FRIENDLY)
+      // =====================================================================
+      const canvas = document.getElementById("particleCanvas");
+      const ctx = canvas.getContext("2d");
+      const colors = ["#00f5d4", "#3b82f6", "#a855f7", "#ec4899"];
+      let particles = [];
+      let width = 0;
+      let height = 0;
+
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const targetCount = width < 600 ? 28 : 52;
+        particles = Array.from({ length: targetCount }, function () {
+          return {
+            x: Math.random() * width,
+            y: Math.random() * height,
+            r: 1.2 + Math.random() * 2.4,
+            vx: (Math.random() - 0.5) * 0.45,
+            vy: -0.25 - Math.random() * 0.55,
+            alpha: 0.25 + Math.random() * 0.55,
+            color: colors[Math.floor(Math.random() * colors.length)]
+          };
+        });
+      }
+
+      function drawParticles() {
+        ctx.clearRect(0, 0, width, height);
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+
+          if (p.y < -12) {
+            p.y = height + 12;
+            p.x = Math.random() * width;
+          }
+          if (p.x < -12) p.x = width + 12;
+          if (p.x > width + 12) p.x = -12;
+
+          ctx.globalAlpha = p.alpha;
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        requestAnimationFrame(drawParticles);
+      }
+
+      const prefersReducedMotion =
+        window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      if (!prefersReducedMotion && ctx) {
+        resizeCanvas();
+        window.addEventListener("resize", resizeCanvas);
+        requestAnimationFrame(drawParticles);
+      }
+    })();
+  </script>
+</body>
+</html>
